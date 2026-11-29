@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/patientContainerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Active Patient Tab Container -->
+    <FrameLayout
+        android:id="@+id/patientContentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Floating Rounded Bottom Navigation Bar (Patient Mode) -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/patientBottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottom_nav_height"
+        android:layout_marginStart="@dimen/bottom_nav_margin"
+        android:layout_marginEnd="@dimen/bottom_nav_margin"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_floating_bottom_nav"
+        android:elevation="@dimen/elevation_nav"
+        app:elevation="@dimen/elevation_nav"
+        app:itemIconSize="22dp"
+        app:itemIconTint="@color/patient_nav_item_color"
+        app:itemTextColor="@color/patient_nav_item_color"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_patient_bottom_nav"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

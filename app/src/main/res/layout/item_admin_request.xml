@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="@color/admin_surface_card"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="3dp"
+    app:strokeColor="@color/admin_card_stroke"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header: Blood Group, Patient Name, Hospital, Status Badge -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Blood Group Circle Badge -->
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_icon_circle_donor">
+
+                <TextView
+                    android:id="@+id/tvAdminReqBloodGroup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textColor="@color/donor_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="O+" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAdminReqPatientName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/admin_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="Ahmad Raza (Patient)" />
+
+                <TextView
+                    android:id="@+id/tvAdminReqHospital"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/admin_text_secondary"
+                    android:textSize="12sp"
+                    tools:text="Services Hospital • Lahore" />
+            </LinearLayout>
+
+            <!-- Status Badge -->
+            <TextView
+                android:id="@+id/tvAdminReqStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_blood_group_chip_unselected"
+                android:backgroundTint="@color/status_open_bg"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="Open"
+                android:textColor="@color/status_open_text"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="Open" />
+        </LinearLayout>
+
+        <!-- Secondary row: Units, Urgency, Contact Phone -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvAdminReqUnits"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/admin_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="2 Units Needed" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="6dp"
+                android:text="•"
+                android:textColor="@color/admin_text_secondary" />
+
+            <TextView
+                android:id="@+id/tvAdminReqUrgency"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_blood_group_chip_unselected"
+                android:backgroundTint="@color/emergency_bg"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:text="Emergency"
+                android:textColor="@color/emergency_red"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvAdminReqPhone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/admin_text_secondary"
+                android:textSize="12sp"
+                tools:text="0300-1234567" />
+        </LinearLayout>
+
+        <!-- Additional notes (if any) -->
+        <TextView
+            android:id="@+id/tvAdminReqNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/admin_text_secondary"
+            android:textSize="12sp"
+            tools:text="Surgery scheduled tomorrow morning at 8:00 AM." />
+
+        <!-- Divider line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="12dp"
+            android:background="@color/admin_card_stroke" />
+
+        <!-- Actions Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Request Date & Short ID -->
+            <TextView
+                android:id="@+id/tvAdminReqDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/admin_text_secondary"
+                android:textSize="11sp"
+                tools:text="ID: req_4910 • Oct 28" />
+
+            <!-- Force Fulfill Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdminForceFulfill"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Fulfill"
+                android:textColor="@color/status_fulfilled_text"
+                android:textSize="11sp"
+                app:cornerRadius="10dp"
+                app:strokeColor="@color/status_fulfilled_text"
+                app:strokeWidth="1dp" />
+
+            <!-- Cancel Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdminCancelRequest"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Close"
+                android:textColor="@color/status_open_text"
+                android:textSize="11sp"
+                app:cornerRadius="10dp"
+                app:strokeColor="@color/status_open_text"
+                app:strokeWidth="1dp" />
+
+            <!-- Delete Button -->
+            <ImageButton
+                android:id="@+id/btnAdminDeleteRequest"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_icon_circle_admin"
+                android:contentDescription="Delete Request"
+                android:src="@drawable/ic_delete"
+                app:tint="@color/emergency_red" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+

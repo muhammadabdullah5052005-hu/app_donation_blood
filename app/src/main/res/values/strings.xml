@@ -1,0 +1,192 @@
+<resources>
+    <string name="app_name">Blood Donation</string>
+
+    <!-- Phase 1: Verification -->
+    <string name="phase1_title">Phase 1 Setup Verification</string>
+    <string name="phase1_desc">Project configuration and Firebase connection successfully verified.</string>
+    <string name="package_name_label">Package Name:</string>
+    <string name="firebase_project_label">Firebase Project:</string>
+    <string name="firebase_status_label">Database Status:</string>
+    <string name="status_connected">Connected &amp; Offline Persistence Enabled</string>
+    <string name="status_error">Firebase not initialized</string>
+
+    <!-- Phase 2: Design System -->
+    <string name="design_system_title">Ambient Gradient UI</string>
+    <string name="design_system_subtitle">Modern design system featuring ambient blurred glows, 24dp rounded floating cards, pill buttons, and status badges.</string>
+    <string name="select_ambient_theme">Select Ambient Glow Theme:</string>
+    <string name="theme_donor_rose">Donor (Rose/Coral)</string>
+    <string name="theme_patient_blue">Patient (Ocean/Teal)</string>
+    <string name="theme_admin_slate">Admin (Slate/Violet)</string>
+    <string name="card_sample_title">24dp Floating Card</string>
+    <string name="card_sample_desc">Soft drop-shadow floating over the ambient gradient with subtle 1dp border.</string>
+    <string name="btn_donor_sample">Donate Blood (Pill)</string>
+    <string name="btn_patient_sample">Request Blood (Pill)</string>
+    <string name="btn_admin_sample">Admin Panel (Pill)</string>
+    <string name="btn_outline_sample">Secondary Action</string>
+    <string name="emergency_badge_text">EMERGENCY REQUEST</string>
+    <string name="blood_chips_title">Blood Compatibility Chips:</string>
+    <string name="blood_group_a_pos">A+</string>
+    <string name="blood_group_o_pos">O+</string>
+    <string name="blood_group_b_pos">B+</string>
+    <string name="blood_group_ab_pos">AB+</string>
+    <string name="blood_group_a_neg">A-</string>
+    <string name="blood_group_o_neg">O-</string>
+    <string name="blood_group_b_neg">B-</string>
+    <string name="blood_group_ab_neg">AB-</string>
+    <string name="status_badges_title">Status Badges:</string>
+    <string name="status_open">Open</string>
+    <string name="status_accepted">Donor Accepted</string>
+    <string name="status_fulfilled">Fulfilled</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="empty_requests_title">No Requests Found</string>
+    <string name="empty_requests_desc">There are no pending blood requests matching your criteria at this moment.</string>
+    <string name="error_network_title">Connection Lost</string>
+    <string name="error_network_desc">Your request has been cached locally and will sync once internet is restored.</string>
+
+    <!-- Phase 3: Splash & Role Chooser -->
+    <string name="splash_tagline">Every Drop Saves a Life</string>
+    <string name="splash_caption">Connecting donors and patients across hospitals in real time</string>
+    <string name="role_chooser_title">Choose Your Path</string>
+    <string name="role_chooser_subtitle">One account can hold both Donor and Patient profiles. You can switch modes at any time.</string>
+    <string name="role_donor_title">Sign in as a Donor</string>
+    <string name="role_donor_desc">Help patients in urgent need, track donation intervals, and receive emergency compatibility alerts.</string>
+    <string name="role_donor_btn">Continue as Donor</string>
+    <string name="role_patient_title">Sign in as a Patient</string>
+    <string name="role_patient_desc">Request blood for urgent medical treatments, track donor responses, and locate verified blood banks.</string>
+    <string name="role_patient_btn">Continue as Patient</string>
+    <string name="role_admin_link">Admin login</string>
+    <string name="role_selected_feedback">Ready to proceed as %s (Phase 4 Login/Register next)</string>
+
+    <!-- Phase 4: Authentication -->
+    <string name="auth_login_title">Welcome Back</string>
+    <string name="auth_login_subtitle">Sign in to continue as %s</string>
+    <string name="auth_email_hint">Email Address</string>
+    <string name="auth_password_hint">Password</string>
+    <string name="auth_confirm_password_hint">Confirm Password</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_sign_in_btn">Sign In</string>
+    <string name="auth_sign_up_btn">Create Account</string>
+    <string name="auth_no_account">Don\'t have an account? Sign Up</string>
+    <string name="auth_has_account">Already have an account? Sign In</string>
+    <string name="auth_register_title">Create Account</string>
+    <string name="auth_register_subtitle">One account holds both Donor and Patient profiles</string>
+    <string name="auth_forgot_title">Reset Password</string>
+    <string name="auth_forgot_desc">Enter your email and we will send a password reset link to your inbox.</string>
+    <string name="auth_send_reset_btn">Send Reset Link</string>
+    <string name="auth_verify_title">Verify Your Email</string>
+    <string name="auth_verify_desc">We sent a verification link to %s. Please verify your email before accessing your profile.</string>
+    <string name="auth_verify_check_btn">I Have Verified</string>
+    <string name="auth_verify_resend_btn">Resend Verification Email</string>
+    <string name="auth_resend_success">Verification email sent. Please check your inbox or spam folder.</string>
+    <string name="auth_suspended_error">Your account has been suspended</string>
+    <string name="auth_admin_warning">Admin accounts are provisioned via Firebase console only.</string>
+    <string name="auth_role_active">Active Mode: %s</string>
+
+    <!-- Phase 5: Role Profile Setup -->
+    <string name="donor_setup_title">Complete Donor Profile</string>
+    <string name="donor_setup_subtitle">Provide your medical details to receive matched emergency blood requests</string>
+    <string name="patient_setup_title">Complete Patient Profile</string>
+    <string name="patient_setup_subtitle">Provide your contact details to request blood and coordinate with donors</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_phone">Contact Phone Number</string>
+    <string name="hint_city">City / Region</string>
+    <string name="hint_age">Age (18 - 65)</string>
+    <string name="hint_weight">Weight in kg (Min 50 kg)</string>
+    <string name="select_blood_group">Select Blood Group:</string>
+    <string name="donor_availability_title">Available to Donate Blood</string>
+    <string name="donor_availability_desc">Show your profile to patients who urgently need your blood type</string>
+    <string name="btn_save_profile">Save &amp; Continue</string>
+
+    <!-- Phase 6: Donor Home & Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_requests">Requests</string>
+    <string name="nav_history">History</string>
+    <string name="nav_profile">Profile</string>
+    <string name="donor_greeting">Hello, %s 👋</string>
+    <string name="donor_subtitle">%1$s • Blood Group %2$s</string>
+    <string name="donor_status_available">Available to Donate</string>
+    <string name="donor_status_unavailable">Currently Unavailable</string>
+    <string name="donor_switch_available_desc">You are visible to patients requiring compatible blood</string>
+    <string name="donor_switch_unavailable_desc">You are hidden from new donation request matches</string>
+    <string name="donor_eligible_today">You are eligible to donate today!</string>
+    <string name="donor_countdown_days">You can donate again in %d days</string>
+    <string name="donor_countdown_progress">%1$d of %2$d days elapsed</string>
+    <string name="donor_stat_group">Blood Type</string>
+    <string name="donor_stat_donations">Donations</string>
+    <string name="donor_stat_status">Status</string>
+    <string name="donor_stat_status_val">Active</string>
+    <string name="donor_emergency_banner_title">Emergency Requests Active</string>
+    <string name="donor_emergency_banner_desc">Check real-time compatible requests matching your blood group.</string>
+    <string name="btn_view_requests">View Compatible Requests</string>
+    <string name="donor_availability_updated">Availability status updated: %s</string>
+    <string name="donor_availability_locked_hint">The Available switch is locked during the 90-day recovery countdown.</string>
+
+    <!-- Phase 7: Patient Request Creation & Navigation -->
+    <string name="patient_nav_home">My Requests</string>
+    <string name="patient_nav_create">New Request</string>
+    <string name="patient_nav_profile">Profile</string>
+    <string name="patient_create_title">Create Blood Request</string>
+    <string name="patient_create_subtitle">Provide hospital and requirement details to match nearby available donors</string>
+    <string name="hint_hospital">Hospital Name &amp; Branch</string>
+    <string name="hint_units">Units Needed (Bags)</string>
+    <string name="urgency_label">Urgency Level:</string>
+    <string name="urgency_normal">Normal</string>
+    <string name="urgency_emergency">Emergency 🚨</string>
+    <string name="hint_needed_by">Needed-by Date</string>
+    <string name="hint_notes">Additional Notes / Bed / Ward (Optional)</string>
+    <string name="btn_submit_request">Submit Blood Request</string>
+    <string name="error_hospital_required">Please enter the hospital name (minimum 3 characters)</string>
+    <string name="error_city_required">Please enter the city</string>
+    <string name="error_phone_required">Please enter a valid 10-15 digit contact number</string>
+    <string name="error_blood_group_required">Please select the required blood group</string>
+    <string name="error_date_required">Please choose the date blood is needed by</string>
+    <string name="request_created_success">Blood request posted successfully! Matching donors can now view it.</string>
+    <string name="patient_home_title">Patient Portal</string>
+    <string name="patient_home_subtitle">Track your active blood requests and matching donors in real time</string>
+    <string name="empty_patient_requests_title">No Requests Yet</string>
+    <string name="empty_patient_requests_desc">You haven\'t posted any blood requests. Tap \'+ New Request\' to create your first request.</string>
+    <string name="patient_quick_create_btn">+ Create Blood Request</string>
+    <string name="btn_cancel_request">Cancel</string>
+    <string name="btn_mark_fulfilled">Fulfilled</string>
+    <string name="dialog_cancel_title">Cancel Request?</string>
+    <string name="dialog_cancel_message">Are you sure you want to cancel this blood request? Other donors will no longer see it.</string>
+    <string name="dialog_fulfill_title">Mark as Fulfilled?</string>
+    <string name="dialog_fulfill_message">Has this blood donation been successfully completed?</string>
+    <string name="btn_switch_to_donor">Switch to Donor Mode</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="label_units_count">%d unit(s)</string>
+    <string name="label_needed_by">Needed by: %s</string>
+    <string name="label_contact_phone">Contact: %s</string>
+
+    <!-- Phase 11: Mode Switching -->
+    <string name="btn_switch_to_patient">Switch to Patient Mode</string>
+    <string name="mode_donor_title">ACTIVE MODE: DONOR</string>
+    <string name="mode_patient_title">ACTIVE MODE: PATIENT</string>
+    <string name="mode_switch_title">Switch Mode</string>
+    <string name="mode_switch_donor_to_patient_desc">Need blood for a medical procedure or family member? Switch seamlessly to Patient Mode without signing out.</string>
+    <string name="mode_switch_patient_to_donor_desc">Ready to save lives? Switch seamlessly to Donor Mode to view urgent requests near you and donate blood.</string>
+    <string name="account_roles_card_title">Account Roles (Single Account)</string>
+    <string name="role_donor_status_active">Donor Profile: Active (%s)</string>
+    <string name="role_donor_status_none">Donor Profile: Not Set Up</string>
+    <string name="role_patient_status_active">Patient Profile: Active</string>
+    <string name="role_patient_status_none">Patient Profile: Not Set Up</string>
+    <string name="mode_switched_to_patient">Switched to Patient Mode</string>
+    <string name="mode_switched_to_donor">Switched to Donor Mode</string>
+    <string name="setup_prefilled_notice">Prefilled from your other role profile. You can edit any field before saving.</string>
+    <string name="btn_cancel_setup">Cancel / Return to previous mode</string>
+
+    <!-- Phase 12: Blood Banks Map -->
+    <string name="blood_banks_title">Blood Banks Map</string>
+    <string name="blood_banks_subtitle">OpenStreetMap • Free Verified Directory</string>
+    <string name="btn_call_bank">Call Bank</string>
+    <string name="btn_get_directions">Directions</string>
+    <string name="toggle_list_view">List View</string>
+    <string name="toggle_map_view">Map View</string>
+
+    <!-- Phase 13: Admin Dashboard -->
+    <string name="admin_console_title">Admin Console</string>
+    <string name="admin_console_subtitle">System Oversight &amp; Analytics</string>
+    <string name="admin_access_denied_error">Access Denied: This account does not have administrator privileges.</string>
+    <string name="admin_sign_out_dialog_title">Log Out of Admin Console?</string>
+    <string name="admin_sign_out_dialog_desc">Are you sure you want to exit the administrator console?</string>
+</resources>

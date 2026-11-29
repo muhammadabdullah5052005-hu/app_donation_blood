@@ -1,0 +1,121 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme for Soft Sage & Forest (Light Mode) -->
+    <style name="Base.Theme.App_donation_blood" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand Colors -->
+        <item name="colorPrimary">@color/donor_primary</item>
+        <item name="colorSecondary">@color/donor_secondary</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/donor_ambient_end</item>
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <!-- Material Component Defaults -->
+        <item name="materialCardViewStyle">@style/Widget.App.Card.Floating</item>
+        <item name="bottomSheetDialogTheme">@style/Widget.App.BottomSheetDialog</item>
+    </style>
+
+    <style name="Theme.App_donation_blood" parent="Base.Theme.App_donation_blood" />
+
+    <!-- 24dp Floating Card Style with subtle shadow and border -->
+    <style name="Widget.App.Card.Floating" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="cardElevation">@dimen/elevation_card</item>
+        <item name="strokeWidth">@dimen/stroke_card</item>
+        <item name="strokeColor">@color/surface_card_stroke</item>
+        <item name="cardBackgroundColor">@color/surface_card</item>
+    </style>
+
+    <!-- Translucent Glass Card Style -->
+    <style name="Widget.App.Card.Glass" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="cardElevation">@dimen/elevation_floating</item>
+        <item name="strokeWidth">@dimen/stroke_card</item>
+        <item name="strokeColor">@color/surface_glass_stroke</item>
+        <item name="cardBackgroundColor">@color/surface_glass</item>
+    </style>
+
+    <!-- Dark Admin Card Style -->
+    <style name="Widget.App.Card.Admin" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="cardElevation">@dimen/elevation_card</item>
+        <item name="strokeWidth">@dimen/stroke_card</item>
+        <item name="strokeColor">@color/admin_card_stroke</item>
+        <item name="cardBackgroundColor">@color/admin_surface_card</item>
+    </style>
+
+    <!-- Modern Rounded TextInputLayout Style -->
+    <style name="Widget.App.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_card_small</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_card_small</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_card_small</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_card_small</item>
+        <item name="boxStrokeColor">@color/input_box_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">@color/input_hint_color</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+    </style>
+
+    <!-- Bottom Sheet Dialog & Container Styles -->
+    <style name="Widget.App.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.App.BottomSheetModal</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:statusBarColor">@color/transparent</item>
+    </style>
+
+    <style name="Widget.App.BottomSheetModal" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface_card</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.BottomSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.App.BottomSheet" parent="ShapeAppearance.Material3.Corner.None">
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+    </style>
+
+    <!-- Typography Styles -->
+    <style name="TextAppearance.App.Display" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.App.Heading" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">@dimen/text_heading</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.App.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.App.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.App.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+
+    <style name="TextAppearance.App.Badge" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">@dimen/text_badge</item>
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+</resources>

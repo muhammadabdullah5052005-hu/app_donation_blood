@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Basic Palette -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Theme: AMOLED Obsidian Emerald (Night Mode) -->
+
+    <!-- Ambient Background Gradients (Pure Obsidian Black Canvas #050706) -->
+    <color name="donor_ambient_start">#050706</color>
+    <color name="donor_ambient_mid">#09120D</color>
+    <color name="donor_ambient_end">#050706</color>
+
+    <color name="patient_ambient_start">#050706</color>
+    <color name="patient_ambient_mid">#09120D</color>
+    <color name="patient_ambient_end">#050706</color>
+
+    <color name="admin_ambient_start">#050706</color>
+    <color name="admin_ambient_mid">#0A150F</color>
+    <color name="admin_ambient_end">#050706</color>
+
+    <color name="ambient_shared_start">#050706</color>
+    <color name="ambient_shared_mid">#09120D</color>
+    <color name="ambient_shared_end">#050706</color>
+
+    <!-- Brand & Primary Buttons (Emerald Accent #36D98A & Secondary Emerald #79C9AC) -->
+    <color name="donor_primary">#36D98A</color>
+    <color name="donor_primary_dark">#24A364</color>
+    <color name="donor_secondary">#79C9AC</color>
+    <color name="donor_gradient_start">#1B5738</color>
+    <color name="donor_gradient_end">#2EA86C</color>
+    <color name="donor_chip_bg">#13251A</color>
+    <color name="donor_chip_stroke">#204832</color>
+
+    <color name="patient_primary">#36D98A</color>
+    <color name="patient_primary_dark">#24A364</color>
+    <color name="patient_secondary">#79C9AC</color>
+    <color name="patient_gradient_start">#1B5738</color>
+    <color name="patient_gradient_end">#2EA86C</color>
+    <color name="patient_chip_bg">#13251A</color>
+    <color name="patient_chip_stroke">#204832</color>
+
+    <color name="admin_primary">#36D98A</color>
+    <color name="admin_primary_dark">#24A364</color>
+    <color name="admin_secondary">#79C9AC</color>
+    <color name="admin_gradient_start">#1B5738</color>
+    <color name="admin_gradient_end">#2EA86C</color>
+    <color name="admin_surface_card">#0D1711</color>
+    <color name="admin_card_stroke">#1B3828</color>
+    <color name="admin_text_primary">#ECF5F0</color>
+    <color name="admin_text_secondary">#9ABCB0</color>
+
+    <!-- Surfaces, Cards, Text & Borders (Card #0D1711, Elevated #13251A, Border #1B3828) -->
+    <color name="surface_card">#0D1711</color>
+    <color name="surface_card_stroke">#1B3828</color>
+    <color name="card_border">#1B3828</color>
+    <color name="surface_glass">#13251A</color>
+    <color name="surface_glass_stroke">#234A34</color>
+    <color name="text_primary">#ECF5F0</color>
+    <color name="text_secondary">#9ABCB0</color>
+    <color name="text_muted">#5D8374</color>
+    <color name="divider_color">#183324</color>
+    <color name="ripple_dark">#3336D98A</color>
+    <color name="ripple_light">#3336D98A</color>
+
+    <!-- Emergency Glowing Ruby in Dark Mode -->
+    <color name="emergency_red">#FF5353</color>
+    <color name="emergency_bg">#280C0E</color>
+    <color name="emergency_stroke">#5C1D21</color>
+    <color name="emergency_glow">#33FF5353</color>
+
+    <!-- Status Badges Palette -->
+    <color name="status_open_text">#FBBF24</color>
+    <color name="status_open_bg">#261C08</color>
+    <color name="status_open_stroke">#4E370D</color>
+
+    <color name="status_accepted_text">#79C9AC</color>
+    <color name="status_accepted_bg">#0E271E</color>
+    <color name="status_accepted_stroke">#1A4734</color>
+
+    <color name="status_fulfilled_text">#36D98A</color>
+    <color name="status_fulfilled_bg">#0B281B</color>
+    <color name="status_fulfilled_stroke">#184F33</color>
+
+    <color name="status_cancelled_text">#769185</color>
+    <color name="status_cancelled_bg">#111A15</color>
+    <color name="status_cancelled_stroke">#1F2E26</color>
+
+    <!-- Blood Group Chips Palette -->
+    <color name="blood_chip_selected_bg">#36D98A</color>
+    <color name="blood_chip_selected_text">#050706</color>
+    <color name="blood_chip_unselected">#0D1711</color>
+    <color name="blood_chip_unselected_bg">#0D1711</color>
+    <color name="blood_chip_unselected_stroke">#1B3828</color>
+    <color name="blood_chip_unselected_text">#ECF5F0</color>
+</resources>
+

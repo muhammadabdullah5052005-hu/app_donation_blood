@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 1. Ambient Drop Shadow -->
+    <path
+        android:fillColor="#3A000000"
+        android:pathData="M 54,32 C 54,32 74,53 74,64 C 74,74.5 65.5,83 54,83 C 42.5,83 34,74.5 34,64 C 34,53 54,32 54,32 Z" />
+
+    <!-- 2. Main 3D Blood Droplet (Vibrant Crimson Ruby Gradient) -->
+    <path
+        android:pathData="M 54,29 C 54,29 73,50 73,61 C 73,71.5 64.5,80 54,80 C 43.5,80 35,71.5 35,61 C 35,50 54,29 54,29 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="270"
+                android:endX="54"
+                android:endY="80"
+                android:startX="54"
+                android:startY="29"
+                android:type="linear">
+                <item android:color="#FF384D" android:offset="0.0" />
+                <item android:color="#E11D32" android:offset="0.5" />
+                <item android:color="#B30E22" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3. Specular Liquid Gloss Highlight (Glass Sheen on Left Shoulder) -->
+    <path
+        android:fillColor="#55FFFFFF"
+        android:pathData="M 52,34 C 52,34 40,48 40,58 C 40,61 41,63 41.8,64 C 40,62 38.5,58 38.5,55 C 38.5,47 48,36 52,34 Z" />
+
+    <!-- 4. Subtle Top Secondary Specular Dot -->
+    <path
+        android:fillColor="#88FFFFFF"
+        android:pathData="M 53.5,33 C 53.5,32 54.5,32 54.5,33 C 54.5,34 53.5,34 53.5,33 Z" />
+
+    <!-- 5. Medical White Cross Embossed in the Center -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 51.5,54.5 C 51.5,53.7 52.2,53 53,53 L 55,53 C 55.8,53 56.5,53.7 56.5,54.5 L 56.5,59.5 L 61.5,59.5 C 62.3,59.5 63,60.2 63,61 L 63,63 C 63,63.8 62.3,64.5 61.5,64.5 L 56.5,64.5 L 56.5,69.5 C 56.5,70.3 55.8,71 55,71 L 53,71 C 52.2,71 51.5,70.3 51.5,69.5 L 51.5,64.5 L 46.5,64.5 C 45.7,64.5 45,63.8 45,63 L 45,61 C 45,60.2 45.7,59.5 46.5,59.5 L 51.5,59.5 Z" />
+
+    <!-- 6. Subtle Cross Inner Core Highlight -->
+    <path
+        android:fillColor="#15000000"
+        android:pathData="M 51.5,64.5 L 56.5,64.5 L 56.5,69.5 C 56.5,70.3 55.8,71 55,71 L 54.5,71 L 54.5,64.5 Z" />
+
+</vector>

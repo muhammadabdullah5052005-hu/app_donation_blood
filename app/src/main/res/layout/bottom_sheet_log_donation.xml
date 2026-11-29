@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_ambient_donor">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_lg">
+
+        <!-- Top Drag Handle -->
+        <View
+            android:layout_width="48dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_blood_chip_unselected" />
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_icon_circle_donor">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size_medium"
+                    android:layout_height="@dimen/icon_size_medium"
+                    android:layout_gravity="center"
+                    android:contentDescription="Log donation"
+                    android:src="@drawable/ic_verified"
+                    app:tint="@color/donor_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvSheetTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:text="Log Blood Donation"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_heading" />
+
+                <TextView
+                    android:id="@+id/tvSheetSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Starts your 90-day recovery countdown"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_caption" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Main Card Form -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.App.Card.Floating"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            app:cardCornerRadius="@dimen/radius_card"
+            app:cardElevation="@dimen/elevation_card">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_lg">
+
+                <!-- City Spinner / Input -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCity"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_city"
+                    app:boxCornerRadiusBottomEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusBottomStart="@dimen/radius_chip"
+                    app:boxCornerRadiusTopEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusTopStart="@dimen/radius_chip"
+                    app:startIconDrawable="@drawable/ic_location"
+                    app:startIconTint="@color/donor_primary">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/etCity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Hospital / Blood Bank Spinner / Input -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilHospital"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:hint="Hospital or Blood Bank Name"
+                    app:boxCornerRadiusBottomEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusBottomStart="@dimen/radius_chip"
+                    app:boxCornerRadiusTopEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusTopStart="@dimen/radius_chip"
+                    app:startIconDrawable="@drawable/ic_hospital"
+                    app:startIconTint="@color/donor_primary">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/etHospital"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Date of Donation Picker -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilDonationDate"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:hint="Date of Donation"
+                    app:boxCornerRadiusBottomEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusBottomStart="@dimen/radius_chip"
+                    app:boxCornerRadiusTopEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusTopStart="@dimen/radius_chip"
+                    app:startIconDrawable="@drawable/ic_calendar"
+                    app:startIconTint="@color/donor_primary">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etDonationDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Units Donated Counter -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Units (Bags) Donated:"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <!-- Decrement -->
+                    <ImageButton
+                        android:id="@+id/btnLogUnitsDecrement"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_counter_button"
+                        android:contentDescription="Decrease units"
+                        android:src="@drawable/ic_remove"
+                        app:tint="@color/donor_primary" />
+
+                    <TextView
+                        android:id="@+id/tvLogUnitsCount"
+                        android:layout_width="54dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="1"
+                        android:textColor="@color/donor_primary"
+                        android:textSize="20sp" />
+
+                    <!-- Increment -->
+                    <ImageButton
+                        android:id="@+id/btnLogUnitsIncrement"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_counter_button"
+                        android:contentDescription="Increase units"
+                        android:src="@drawable/ic_add"
+                        app:tint="@color/donor_primary" />
+                </LinearLayout>
+
+                <!-- Blood Group Display -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Blood Group:"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <TextView
+                        android:id="@+id/tvLogBloodGroup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/badge_status_height"
+                        android:background="@drawable/bg_blood_chip_selected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:paddingStart="@dimen/spacing_md"
+                        android:paddingEnd="@dimen/spacing_md"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_body"
+                        tools:text="O+" />
+                </LinearLayout>
+
+                <!-- Notes / Optional input -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilNotes"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:hint="Notes / Certificate No. (Optional)"
+                    app:boxCornerRadiusBottomEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusBottomStart="@dimen/radius_chip"
+                    app:boxCornerRadiusTopEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusTopStart="@dimen/radius_chip">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etNotes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textMultiLine"
+                        android:maxLines="2"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Medical Countdown Notice -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:background="@drawable/bg_badge_emergency"
+                    android:fontFamily="sans-serif-medium"
+                    android:padding="@dimen/spacing_sm"
+                    android:text="⚠️ Notice: Logging this donation activates your mandatory 90-day recovery countdown. Your available switch will be locked to protect your health."
+                    android:textColor="@color/emergency_red"
+                    android:textSize="@dimen/text_caption" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Save Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSaveDonation"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_pill_height"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:background="@drawable/btn_gradient_donor"
+            android:fontFamily="sans-serif-bold"
+            android:text="Save &amp; Start 90-Day Recovery"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_body_large" />
+
+        <!-- Progress Indicator -->
+        <ProgressBar
+            android:id="@+id/progressBarLogDonation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:indeterminateTint="@color/donor_primary"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
+

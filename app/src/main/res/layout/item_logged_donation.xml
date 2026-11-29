@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardLoggedDonationItem"
+    style="@style/Widget.App.Card.Floating"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/spacing_md"
+    android:layout_marginTop="@dimen/spacing_sm"
+    android:layout_marginEnd="@dimen/spacing_md"
+    android:layout_marginBottom="@dimen/spacing_sm"
+    app:cardCornerRadius="@dimen/radius_card"
+    app:cardElevation="@dimen/elevation_card">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
+
+        <!-- Top Badges Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/badge_status_height"
+                android:background="@drawable/bg_badge_fulfilled"
+                android:fontFamily="sans-serif-bold"
+                android:gravity="center"
+                android:paddingStart="@dimen/spacing_sm"
+                android:paddingEnd="@dimen/spacing_sm"
+                android:text="DONATION RECORD"
+                android:textColor="@color/status_fulfilled_text"
+                android:textSize="@dimen/text_badge" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvLoggedUnitsBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/badge_status_height"
+                android:background="@drawable/bg_blood_chip_unselected"
+                android:fontFamily="sans-serif-bold"
+                android:gravity="center"
+                android:paddingStart="@dimen/spacing_sm"
+                android:paddingEnd="@dimen/spacing_sm"
+                android:textColor="@color/donor_primary"
+                android:textSize="@dimen/text_badge"
+                tools:text="1 UNIT (BAG)" />
+        </LinearLayout>
+
+        <!-- Main Info Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_icon_circle_donor">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size_medium"
+                    android:layout_height="@dimen/icon_size_medium"
+                    android:layout_gravity="center"
+                    android:contentDescription="Verified"
+                    android:src="@drawable/ic_verified"
+                    app:tint="@color/donor_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvLoggedHospital"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-bold"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_body_large"
+                    tools:text="City Blood Bank, Lahore" />
+
+                <TextView
+                    android:id="@+id/tvLoggedCityDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:fontFamily="sans-serif"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_body"
+                    tools:text="Lahore • Oct 28, 2026" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Optional Notes -->
+        <TextView
+            android:id="@+id/tvLoggedNotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:background="@drawable/bg_blood_chip_unselected"
+            android:fontFamily="sans-serif"
+            android:padding="@dimen/spacing_sm"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_caption"
+            android:visibility="gone"
+            tools:text="Certificate #4492 • Emergency surgery donor" />
+
+        <!-- Lives Saved Impact Banner -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:fontFamily="sans-serif-medium"
+            android:text="❤️ Thank you! This donation helped save up to 3 lives."
+            android:textColor="@color/donor_primary"
+            android:textSize="@dimen/text_badge" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+

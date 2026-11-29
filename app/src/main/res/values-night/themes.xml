@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme for AMOLED Obsidian Emerald (Night Mode) -->
+    <style name="Base.Theme.App_donation_blood" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand Colors -->
+        <item name="colorPrimary">@color/donor_primary</item>
+        <item name="colorSecondary">@color/donor_secondary</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/donor_ambient_end</item>
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+
+        <!-- Material Component Defaults -->
+        <item name="materialCardViewStyle">@style/Widget.App.Card.Floating</item>
+        <item name="bottomSheetDialogTheme">@style/Widget.App.BottomSheetDialog</item>
+    </style>
+
+</resources>

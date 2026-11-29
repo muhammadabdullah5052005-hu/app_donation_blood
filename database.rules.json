@@ -1,0 +1,56 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('isAdmin').val() === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('isAdmin').val() === true)",
+        ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('isAdmin').val() === true)"
+      }
+    },
+    "donors": {
+      ".read": "auth != null",
+      ".indexOn": ["bloodGroup", "city", "isAvailable", "lastDonationTimestamp"],
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('isAdmin').val() === true)"
+      }
+    },
+    "patients": {
+      ".read": "auth != null",
+      ".indexOn": ["city", "bloodGroup"],
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('isAdmin').val() === true)"
+      }
+    },
+    "requests": {
+      ".read": "auth != null",
+      ".indexOn": ["patientUid", "donorUid", "status", "city", "bloodGroup", "urgency", "createdAt"],
+      "$requestId": {
+        ".write": "auth != null && (!data.exists() || data.child('patientUid').val() === auth.uid || newData.child('donorUid').val() === auth.uid || data.child('donorUid').val() === auth.uid || root.child('users').child(auth.uid).child('isAdmin').val() === true)"
+      }
+    },
+    "reports": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('isAdmin').val() === true",
+      ".indexOn": ["status", "targetType", "reporterUid", "createdAt"],
+      "$reportId": {
+        ".write": "auth != null && (!data.exists() && newData.child('reporterUid').val() === auth.uid || root.child('users').child(auth.uid).child('isAdmin').val() === true)"
+      }
+    },
+    "blood_banks": {
+      ".read": true,
+      ".indexOn": ["city", "isVerified"],
+      ".write": "auth != null && root.child('users').child(auth.uid).child('isAdmin').val() === true"
+    },
+    "announcements": {
+      ".read": true,
+      ".indexOn": ["createdAt", "isActive", "urgency"],
+      ".write": "auth != null && root.child('users').child(auth.uid).child('isAdmin').val() === true"
+    },
+    "notifications": {
+      "$recipientUid": {
+        ".read": "auth != null && auth.uid === $recipientUid",
+        ".write": "auth != null"
+      }
+    }
+  }
+}
+

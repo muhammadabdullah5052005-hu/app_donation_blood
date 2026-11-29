@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/createRequestScrollRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ambient_patient"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/spacing_lg"
+        android:paddingTop="@dimen/spacing_xl"
+        android:paddingEnd="@dimen/spacing_lg"
+        android:paddingBottom="100dp">
+
+        <!-- Top Header Icon Circle -->
+        <FrameLayout
+            android:id="@+id/layoutIconHeader"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/bg_icon_circle_patient"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_large"
+                android:layout_height="@dimen/icon_size_large"
+                android:layout_gravity="center"
+                android:contentDescription="@string/patient_create_title"
+                android:src="@drawable/ic_hospital"
+                app:tint="@color/patient_primary" />
+        </FrameLayout>
+
+        <!-- Header Title -->
+        <TextView
+            android:id="@+id/tvCreateRequestTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:text="@string/patient_create_title"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_heading"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layoutIconHeader" />
+
+        <!-- Header Subtitle -->
+        <TextView
+            android:id="@+id/tvCreateRequestSubtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:text="@string/patient_create_subtitle"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_body"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvCreateRequestTitle" />
+
+        <!-- Floating 24dp Card Form -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardCreateRequest"
+            style="@style/Widget.App.Card.Floating"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            app:cardCornerRadius="@dimen/radius_card"
+            app:cardElevation="@dimen/elevation_card"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvCreateRequestSubtitle">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_lg">
+
+                <!-- Blood Group Selection Section -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/select_blood_group"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_body" />
+
+                <!-- Row 1: A+, O+, B+, AB+ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:orientation="horizontal"
+                    android:weightSum="4">
+
+                    <TextView
+                        android:id="@+id/chipAPos"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/chip_blood_height"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_patient_chip_selected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="@string/blood_group_a_pos"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <TextView
+                        android:id="@+id/chipOPos"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/chip_blood_height"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_blood_chip_unselected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="@string/blood_group_o_pos"
+                        android:textColor="@color/blood_chip_unselected_text"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <TextView
+                        android:id="@+id/chipBPos"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/chip_blood_height"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_blood_chip_unselected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="@string/blood_group_b_pos"
+                        android:textColor="@color/blood_chip_unselected_text"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <TextView
+                        android:id="@+id/chipABPos"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/chip_blood_height"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_blood_chip_unselected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="@string/blood_group_ab_pos"
+                        android:textColor="@color/blood_chip_unselected_text"
+                        android:textSize="@dimen/text_body_large" />
+                </LinearLayout>
+
+                <!-- Row 2: A-, O-, B-, AB- -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:orientation="horizontal"
+                    android:weightSum="4">
+
+                    <TextView
+                        android:id="@+id/chipANeg"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/chip_blood_height"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_blood_chip_unselected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="@string/blood_group_a_neg"
+                        android:textColor="@color/blood_chip_unselected_text"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <TextView
+                        android:id="@+id/chipONeg"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/chip_blood_height"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_blood_chip_unselected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="@string/blood_group_o_neg"
+                        android:textColor="@color/blood_chip_unselected_text"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <TextView
+                        android:id="@+id/chipBNeg"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/chip_blood_height"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_blood_chip_unselected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="@string/blood_group_b_neg"
+                        android:textColor="@color/blood_chip_unselected_text"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <TextView
+                        android:id="@+id/chipABNeg"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/chip_blood_height"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_blood_chip_unselected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="@string/blood_group_ab_neg"
+                        android:textColor="@color/blood_chip_unselected_text"
+                        android:textSize="@dimen/text_body_large" />
+                </LinearLayout>
+
+                <!-- Urgency Level Section -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/urgency_label"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_body" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:orientation="horizontal">
+
+                    <!-- Normal Option -->
+                    <TextView
+                        android:id="@+id/btnUrgencyNormal"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/btn_pill_small_height"
+                        android:layout_marginEnd="@dimen/spacing_sm"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_urgency_chip_normal"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="@string/urgency_normal"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <!-- Emergency Option -->
+                    <TextView
+                        android:id="@+id/btnUrgencyEmergency"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/btn_pill_small_height"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_badge_emergency"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="@string/urgency_emergency"
+                        android:textColor="@color/emergency_red"
+                        android:textSize="@dimen/text_body" />
+                </LinearLayout>
+
+                <!-- Units Needed Counter -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/hint_units"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body" />
+
+                    <!-- Decrement Button -->
+                    <ImageButton
+                        android:id="@+id/btnUnitsDecrement"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_counter_button"
+                        android:contentDescription="Decrease units"
+                        android:src="@drawable/ic_remove"
+                        app:tint="@color/patient_primary" />
+
+                    <!-- Units Count Text -->
+                    <TextView
+                        android:id="@+id/tvUnitsCount"
+                        android:layout_width="56dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="1"
+                        android:textColor="@color/patient_primary"
+                        android:textSize="20sp" />
+
+                    <!-- Increment Button -->
+                    <ImageButton
+                        android:id="@+id/btnUnitsIncrement"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_counter_button"
+                        android:contentDescription="Increase units"
+                        android:src="@drawable/ic_add"
+                        app:tint="@color/patient_primary" />
+                </LinearLayout>
+
+                <!-- City Spinner / Input -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCity"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:hint="@string/hint_city"
+                    app:boxCornerRadiusBottomEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusBottomStart="@dimen/radius_chip"
+                    app:boxCornerRadiusTopEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusTopStart="@dimen/radius_chip"
+                    app:startIconDrawable="@drawable/ic_location"
+                    app:startIconTint="@color/patient_primary">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/etCity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Hospital Spinner / Input -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilHospital"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:hint="@string/hint_hospital"
+                    app:boxCornerRadiusBottomEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusBottomStart="@dimen/radius_chip"
+                    app:boxCornerRadiusTopEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusTopStart="@dimen/radius_chip"
+                    app:startIconDrawable="@drawable/ic_hospital"
+                    app:startIconTint="@color/patient_primary">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/etHospital"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Contact Phone Input -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilPhone"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:hint="@string/hint_phone"
+                    app:boxCornerRadiusBottomEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusBottomStart="@dimen/radius_chip"
+                    app:boxCornerRadiusTopEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusTopStart="@dimen/radius_chip"
+                    app:startIconDrawable="@drawable/ic_phone"
+                    app:startIconTint="@color/patient_primary">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPhone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="phone"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Needed-by Date Picker Input -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilNeededByDate"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:hint="@string/hint_needed_by"
+                    app:boxCornerRadiusBottomEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusBottomStart="@dimen/radius_chip"
+                    app:boxCornerRadiusTopEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusTopStart="@dimen/radius_chip"
+                    app:startIconDrawable="@drawable/ic_calendar"
+                    app:startIconTint="@color/patient_primary">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etNeededByDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Additional Notes Input -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilNotes"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:hint="@string/hint_notes"
+                    app:boxCornerRadiusBottomEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusBottomStart="@dimen/radius_chip"
+                    app:boxCornerRadiusTopEnd="@dimen/radius_chip"
+                    app:boxCornerRadiusTopStart="@dimen/radius_chip">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etNotes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textMultiLine"
+                        android:maxLines="3"
+                        android:textColor="@color/text_primary" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Submit Button -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSubmitRequest"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/btn_pill_height"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:background="@drawable/btn_gradient_patient"
+                    android:fontFamily="sans-serif-bold"
+                    android:text="@string/btn_submit_request"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_body_large" />
+
+                <!-- Progress Bar -->
+                <ProgressBar
+                    android:id="@+id/progressBarCreateRequest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:indeterminateTint="@color/patient_primary"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
+

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/donorRequestsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ambient_donor">
+
+    <!-- Header Card (24dp Floating Card) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardDonorRequestsHeader"
+        style="@style/Widget.App.Card.Floating"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:layout_marginEnd="@dimen/spacing_md"
+        app:cardCornerRadius="@dimen/radius_card"
+        app:cardElevation="@dimen/elevation_card"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md">
+
+            <!-- Title & Blood Badge Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvRequestsHeaderTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-black"
+                        android:text="Compatible Requests"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_title" />
+
+                    <TextView
+                        android:id="@+id/tvCompatibilityInfo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xxs"
+                        android:fontFamily="sans-serif"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_caption"
+                        tools:text="Your Blood: O+ • Can donate to O+, A+, B+, AB+" />
+                </LinearLayout>
+
+                <!-- Donor Blood Chip -->
+                <TextView
+                    android:id="@+id/tvDonorBloodChip"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_blood_chip_selected"
+                    android:fontFamily="sans-serif-black"
+                    android:gravity="center"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    tools:text="O+" />
+            </LinearLayout>
+
+            <!-- Location Status Row -->
+            <TextView
+                android:id="@+id/tvLocationStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:background="@drawable/bg_blood_chip_unselected"
+                android:drawablePadding="@dimen/spacing_xs"
+                android:fontFamily="sans-serif-medium"
+                android:paddingStart="@dimen/spacing_sm"
+                android:paddingTop="4dp"
+                android:paddingEnd="@dimen/spacing_sm"
+                android:paddingBottom="4dp"
+                android:text="📍 Enable GPS to view distance"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_caption"
+                app:drawableStartCompat="@drawable/ic_my_location"
+                app:drawableTint="@color/donor_primary" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Filter Toggle Row: Compatible Matches vs All Requests -->
+    <LinearLayout
+        android:id="@+id/layoutDonorFilterRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:layout_marginEnd="@dimen/spacing_lg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardDonorRequestsHeader">
+
+        <TextView
+            android:id="@+id/chipFilterCompatible"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/btn_pill_small_height"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            android:background="@drawable/bg_filter_chip_donor_selected"
+            android:fontFamily="sans-serif-bold"
+            android:gravity="center"
+            android:paddingStart="@dimen/spacing_md"
+            android:paddingEnd="@dimen/spacing_md"
+            android:text="Compatible"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_caption" />
+
+        <TextView
+            android:id="@+id/chipFilterAllRequests"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/btn_pill_small_height"
+            android:background="@drawable/bg_filter_chip_unselected"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:paddingStart="@dimen/spacing_md"
+            android:paddingEnd="@dimen/spacing_md"
+            android:text="All Requests"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_caption" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvFilterCountBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/text_badge"
+            tools:text="Showing all" />
+    </LinearLayout>
+
+    <!-- Emergency Alert Banner (Visible when emergency requests exist) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardEmergencyBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:layout_marginEnd="@dimen/spacing_md"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/emergency_bg"
+        app:cardCornerRadius="@dimen/radius_card_small"
+        app:cardElevation="2dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutDonorFilterRow"
+        app:strokeColor="@color/emergency_red"
+        app:strokeWidth="@dimen/stroke_card">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacing_md">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_medium"
+                android:layout_height="@dimen/icon_size_medium"
+                android:contentDescription="Emergency Alert"
+                android:src="@drawable/ic_emergency"
+                app:tint="@color/emergency_red" />
+
+            <TextView
+                android:id="@+id/tvEmergencyBannerText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-bold"
+                android:textColor="@color/emergency_red"
+                android:textSize="@dimen/text_body"
+                tools:text="1 Emergency Request active! Immediate donation needed." />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Requests RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvDonorRequests"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:clipToPadding="false"
+        android:paddingBottom="100dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardEmergencyBanner"
+        tools:listitem="@layout/item_donor_request" />
+
+    <!-- Empty State View -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardEmptyDonorRequests"
+        style="@style/Widget.App.Card.Floating"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginEnd="@dimen/spacing_lg"
+        android:visibility="gone"
+        app:cardCornerRadius="@dimen/radius_card"
+        app:cardElevation="@dimen/elevation_card"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutDonorFilterRow">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_xl">
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:contentDescription="No requests"
+                android:src="@drawable/ic_check_circle"
+                app:tint="@color/status_fulfilled_text" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:fontFamily="sans-serif-bold"
+                android:text="No Compatible Requests"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_title" />
+
+            <TextView
+                android:id="@+id/tvEmptyDonorMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:text="Great news! There are no pending requests matching your blood type in your area at the moment."
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_body" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Progress Indicator -->
+    <ProgressBar
+        android:id="@+id/progressBarDonorRequests"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminateTint="@color/donor_primary"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

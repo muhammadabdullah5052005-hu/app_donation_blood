@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Basic Palette -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Theme: Soft Sage & Forest (Light Mode) -->
+
+    <!-- Ambient Background Gradients (Soft Sage-Green Canvas) -->
+    <color name="donor_ambient_start">#E6F0E8</color>
+    <color name="donor_ambient_mid">#EEF5F0</color>
+    <color name="donor_ambient_end">#F5F9F6</color>
+
+    <color name="patient_ambient_start">#E4EFE7</color>
+    <color name="patient_ambient_mid">#EDF4EF</color>
+    <color name="patient_ambient_end">#F5F9F6</color>
+
+    <color name="admin_ambient_start">#E0ECE3</color>
+    <color name="admin_ambient_mid">#EBF2ED</color>
+    <color name="admin_ambient_end">#F4F8F5</color>
+
+    <color name="ambient_shared_start">#E6F0E8</color>
+    <color name="ambient_shared_mid">#EEF5F0</color>
+    <color name="ambient_shared_end">#F6FAF7</color>
+
+    <!-- Brand & Primary Buttons (Deep Forest-Green & Muted Sage Accents) -->
+    <color name="donor_primary">#1B4332</color>
+    <color name="donor_primary_dark">#112C21</color>
+    <color name="donor_secondary">#2D6A4F</color>
+    <color name="donor_gradient_start">#1B4332</color>
+    <color name="donor_gradient_end">#2D6A4F</color>
+    <color name="donor_chip_bg">#E3EDE6</color>
+    <color name="donor_chip_stroke">#BDD7C6</color>
+
+    <color name="patient_primary">#1E4D3B</color>
+    <color name="patient_primary_dark">#14382A</color>
+    <color name="patient_secondary">#36805F</color>
+    <color name="patient_gradient_start">#1E4D3B</color>
+    <color name="patient_gradient_end">#36805F</color>
+    <color name="patient_chip_bg">#E3EDE6</color>
+    <color name="patient_chip_stroke">#BDD7C6</color>
+
+    <color name="admin_primary">#183D2D</color>
+    <color name="admin_primary_dark">#0E261C</color>
+    <color name="admin_secondary">#2A5E46</color>
+    <color name="admin_gradient_start">#183D2D</color>
+    <color name="admin_gradient_end">#2A5E46</color>
+    <color name="admin_surface_card">#FFFFFF</color>
+    <color name="admin_card_stroke">#D0DFD6</color>
+    <color name="admin_text_primary">#0E281E</color>
+    <color name="admin_text_secondary">#355E4C</color>
+
+    <!-- Surfaces, Cards, Text & Borders (Coordinated Green-Tinted Surfaces) -->
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_card_stroke">#D2E3D8</color>
+    <color name="card_border">#D2E3D8</color>
+    <color name="surface_glass">#F4F8F5</color>
+    <color name="surface_glass_stroke">#C2DACB</color>
+    <color name="text_primary">#0E281E</color>
+    <color name="text_secondary">#2A4B3C</color>
+    <color name="text_muted">#5D7F6F</color>
+    <color name="divider_color">#D9E7DF</color>
+    <color name="ripple_dark">#1A1B4332</color>
+    <color name="ripple_light">#26FFFFFF</color>
+
+    <!-- Emergency Crimson Ruby Accents -->
+    <color name="emergency_red">#C5221F</color>
+    <color name="emergency_bg">#FCEBEA</color>
+    <color name="emergency_stroke">#F7C2C0</color>
+    <color name="emergency_glow">#33C5221F</color>
+
+    <!-- Status Badges Palette -->
+    <color name="status_open_text">#92400E</color>
+    <color name="status_open_bg">#FEF3C7</color>
+    <color name="status_open_stroke">#FDE68A</color>
+
+    <color name="status_accepted_text">#0D5D44</color>
+    <color name="status_accepted_bg">#D8EFE4</color>
+    <color name="status_accepted_stroke">#B5DEC9</color>
+
+    <color name="status_fulfilled_text">#14422D</color>
+    <color name="status_fulfilled_bg">#CFE8DB</color>
+    <color name="status_fulfilled_stroke">#A9D8BE</color>
+
+    <color name="status_cancelled_text">#4B6155</color>
+    <color name="status_cancelled_bg">#E6ECE8</color>
+    <color name="status_cancelled_stroke">#CED8D2</color>
+
+    <!-- Blood Group Chips Palette -->
+    <color name="blood_chip_selected_bg">#1B4332</color>
+    <color name="blood_chip_selected_text">#FFFFFF</color>
+    <color name="blood_chip_unselected">#FFFFFF</color>
+    <color name="blood_chip_unselected_bg">#FFFFFF</color>
+    <color name="blood_chip_unselected_stroke">#D2E3D8</color>
+    <color name="blood_chip_unselected_text">#0E281E</color>
+</resources>

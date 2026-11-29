@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardDonorHistoryItem"
+    style="@style/Widget.App.Card.Floating"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/spacing_md"
+    android:layout_marginTop="@dimen/spacing_sm"
+    android:layout_marginEnd="@dimen/spacing_md"
+    android:layout_marginBottom="@dimen/spacing_sm"
+    app:cardCornerRadius="@dimen/radius_card"
+    app:cardElevation="@dimen/elevation_card">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
+
+        <!-- Top Row: Urgency Badge + Status Badge -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/badgeUrgency"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/badge_status_height"
+                android:background="@drawable/bg_badge_emergency"
+                android:fontFamily="sans-serif-bold"
+                android:gravity="center"
+                android:paddingStart="@dimen/spacing_sm"
+                android:paddingEnd="@dimen/spacing_sm"
+                android:text="EMERGENCY"
+                android:textColor="@color/emergency_red"
+                android:textSize="@dimen/text_badge" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/badgeStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/badge_status_height"
+                android:background="@drawable/bg_badge_accepted"
+                android:fontFamily="sans-serif-bold"
+                android:gravity="center"
+                android:paddingStart="@dimen/spacing_sm"
+                android:paddingEnd="@dimen/spacing_sm"
+                android:text="Donor Accepted"
+                android:textColor="@color/status_accepted_text"
+                android:textSize="@dimen/text_badge" />
+        </LinearLayout>
+
+        <!-- Main Info Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Blood Group Needed Circle -->
+            <TextView
+                android:id="@+id/tvItemBloodGroup"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_blood_chip_selected"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                tools:text="O+" />
+
+            <!-- Details Column -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvItemHospital"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-bold"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_body_large"
+                    tools:text="National Hospital, Lahore" />
+
+                <TextView
+                    android:id="@+id/tvItemCityUnits"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:fontFamily="sans-serif"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_body"
+                    tools:text="Lahore • 2 unit(s)" />
+
+                <TextView
+                    android:id="@+id/tvItemDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/donor_primary"
+                    android:textSize="@dimen/text_caption"
+                    tools:text="Needed: Nov 15, 2026" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 30-Day Privacy Rule Box: Patient Contact & Privacy Status -->
+        <LinearLayout
+            android:id="@+id/layoutPatientContactBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:background="@drawable/bg_blood_chip_unselected"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_sm">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvPatientContactName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-bold"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_body"
+                        tools:text="Patient: John Doe" />
+
+                    <TextView
+                        android:id="@+id/tvPatientContactPhone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_caption"
+                        tools:text="Phone: +92 300 1234567" />
+                </LinearLayout>
+
+                <!-- Call Button (visible when contact is available) -->
+                <ImageButton
+                    android:id="@+id/btnCallPatient"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_counter_button"
+                    android:contentDescription="Call patient"
+                    android:src="@drawable/ic_phone"
+                    app:tint="@color/donor_primary" />
+            </LinearLayout>
+
+            <!-- 30-Day Expiry Notice / Countdown -->
+            <TextView
+                android:id="@+id/tvPrivacyNotice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/text_muted"
+                android:textSize="@dimen/text_badge"
+                tools:text="🔒 Contact visible for 28 more days (30-day privacy rule)" />
+        </LinearLayout>
+
+        <!-- Actions Row (For Active Accepted Commitments) -->
+        <LinearLayout
+            android:id="@+id/layoutActiveCommitmentActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCancelCommitment"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/btn_pill_small_height"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:background="@drawable/btn_outline_pill"
+                android:fontFamily="sans-serif-medium"
+                android:paddingStart="@dimen/spacing_md"
+                android:paddingEnd="@dimen/spacing_md"
+                android:text="Cancel"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_body" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCompleteDonation"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/btn_pill_small_height"
+                android:background="@drawable/btn_gradient_donor"
+                android:fontFamily="sans-serif-bold"
+                android:paddingStart="@dimen/spacing_md"
+                android:paddingEnd="@dimen/spacing_md"
+                android:text="+ Log Donation"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_body" />
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+

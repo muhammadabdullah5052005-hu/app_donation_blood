@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Outer Translucent Halo -->
+    <path
+        android:fillAlpha="0.3"
+        android:fillColor="@color/patient_primary"
+        android:pathData="M16,0a16,16 0,1,0 0,32a16,16 0,1,0 0,-32z" />
+    <!-- White Ring -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M16,6a10,10 0,1,0 0,20a10,10 0,1,0 0,-20z" />
+    <!-- Solid Blue Center -->
+    <path
+        android:fillColor="@color/patient_primary"
+        android:pathData="M16,9a7,7 0,1,0 0,14a7,7 0,1,0 0,-14z" />
+</vector>
+

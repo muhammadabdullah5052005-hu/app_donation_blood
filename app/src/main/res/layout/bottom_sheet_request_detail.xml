@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_ambient_donor">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_lg">
+
+        <!-- Top Drag Handle -->
+        <View
+            android:layout_width="48dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_blood_chip_unselected" />
+
+        <!-- Header Row: Title & Urgency Badge -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvDetailTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-black"
+                android:text="Request Details"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_heading" />
+
+            <TextView
+                android:id="@+id/badgeDetailUrgency"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/badge_status_height"
+                android:background="@drawable/bg_badge_emergency"
+                android:fontFamily="sans-serif-bold"
+                android:gravity="center"
+                android:paddingStart="@dimen/spacing_sm"
+                android:paddingEnd="@dimen/spacing_sm"
+                android:text="EMERGENCY"
+                android:textColor="@color/emergency_red"
+                android:textSize="@dimen/text_badge" />
+        </LinearLayout>
+
+        <!-- Main Card with Details -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.App.Card.Floating"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            app:cardCornerRadius="@dimen/radius_card"
+            app:cardElevation="@dimen/elevation_card">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_lg">
+
+                <!-- Blood Group & Units Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvDetailBloodGroup"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/bg_blood_chip_selected"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        tools:text="O+" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_md"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvDetailUnits"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-black"
+                            android:textColor="@color/donor_primary"
+                            android:textSize="@dimen/text_title"
+                            tools:text="2 Units Needed" />
+
+                        <TextView
+                            android:id="@+id/tvDetailPatientName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xxs"
+                            android:fontFamily="sans-serif-medium"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="@dimen/text_body"
+                            tools:text="Patient: John Doe" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:layout_marginBottom="@dimen/spacing_md"
+                    android:background="@color/divider_color" />
+
+                <!-- Hospital & Location -->
+                <TextView
+                    android:id="@+id/tvDetailHospital"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:fontFamily="sans-serif-bold"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_body_large"
+                    app:drawableStartCompat="@drawable/ic_hospital"
+                    app:drawableTint="@color/donor_primary"
+                    tools:text="City Hospital, Main Branch" />
+
+                <TextView
+                    android:id="@+id/tvDetailCityDistance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:fontFamily="sans-serif"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_body"
+                    app:drawableStartCompat="@drawable/ic_location"
+                    app:drawableTint="@color/donor_primary"
+                    tools:text="Lahore • 3.2 km away" />
+
+                <TextView
+                    android:id="@+id/tvDetailNeededBy"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:fontFamily="sans-serif"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_body"
+                    app:drawableStartCompat="@drawable/ic_calendar"
+                    app:drawableTint="@color/donor_primary"
+                    tools:text="Needed by: Nov 15, 2026" />
+
+                <!-- Notes / Ward -->
+                <TextView
+                    android:id="@+id/tvDetailNotes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:background="@drawable/bg_blood_chip_unselected"
+                    android:fontFamily="sans-serif"
+                    android:padding="@dimen/spacing_md"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_body"
+                    tools:text="Notes: Emergency surgery required in Ward 4, Bed 12." />
+
+                <!-- Privacy Notice -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:fontFamily="sans-serif"
+                    android:text="🔒 Privacy protected: When you accept, your contact details will be shared with the patient so you can coordinate."
+                    android:textColor="@color/text_muted"
+                    android:textSize="@dimen/text_caption" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Actions Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:orientation="vertical">
+
+            <!-- Accept Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnDetailAccept"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/btn_pill_height"
+                android:background="@drawable/btn_gradient_donor"
+                android:fontFamily="sans-serif-bold"
+                android:text="Accept to Donate Blood"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_body_large" />
+
+            <!-- Decline / Close Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnDetailDecline"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/btn_pill_height"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:background="@drawable/btn_outline_pill"
+                android:fontFamily="sans-serif-bold"
+                android:text="Decline / Not Now"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_body_large" />
+
+            <!-- Report Button -->
+            <TextView
+                android:id="@+id/btnDetailReport"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:drawablePadding="@dimen/spacing_xs"
+                android:fontFamily="sans-serif-medium"
+                android:text="Report this request"
+                android:textColor="@color/emergency_red"
+                android:textSize="@dimen/text_body"
+                app:drawableStartCompat="@drawable/ic_flag"
+                app:drawableTint="@color/emergency_red" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
+
